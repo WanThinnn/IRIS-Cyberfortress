@@ -35,4 +35,5 @@ certificates/web_certificates/*.pem
 
 Cyberfortress-IRIS-Intelowl-Module-2/
 Cyberfortress-IRIS-SmartXDR-Module/
-iris-misp-pusher/
+Cyberfortress-IRIS-*/
+cyberfortress-custom-modules/
