@@ -32,14 +32,20 @@ services:
     extends:
       file: docker-compose.base.yml
       service: app
-    image: ${APP_IMAGE_NAME:-ghcr.io/dfir-iris/iriswebapp_app}:${APP_IMAGE_TAG:-v2.4.22}
+    build:
+      context: .
+      dockerfile: ./docker/webApp/Dockerfile
+    image: iriswebapp_app:custom
     restart: always
 
   worker:
     extends:
       file: docker-compose.base.yml
       service: worker
-    image: ${APP_IMAGE_NAME:-ghcr.io/dfir-iris/iriswebapp_app}:${APP_IMAGE_TAG:-v2.4.22}
+    build:
+      context: .
+      dockerfile: ./docker/webApp/Dockerfile
+    image: iriswebapp_app:custom
     restart: always
 
   nginx:

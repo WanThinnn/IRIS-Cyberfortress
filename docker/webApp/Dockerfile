@@ -63,11 +63,19 @@ WORKDIR /iriswebapp
 COPY docker/webApp/iris-entrypoint.sh .
 COPY docker/webApp/wait-for-iriswebapp.sh .
 
-# Install MISP Pusher
-COPY ./iris-misp-pusher/ ./iris-misp-pusher/
-RUN /opt/venv/bin/pip install ./iris-misp-pusher/
-
 COPY ./source .
+
+# Install custom IRIS modules (after source to avoid dependency conflicts)
+COPY ./cyberfortress-custom-modules/Cyberfortress-IRIS-MISP-Pusher/ ./iris-misp-pusher/
+COPY ./cyberfortress-custom-modules/Cyberfortress-IRIS-Intelowl-Module-2/ ./iris-intelowl-module-2/
+COPY ./cyberfortress-custom-modules/Cyberfortress-IRIS-SmartXDR-Module/ ./iris-smartxdr-module/
+
+RUN /opt/venv/bin/pip install ./iris-misp-pusher/
+RUN /opt/venv/bin/pip install ./iris-intelowl-module-2/
+RUN /opt/venv/bin/pip install ./iris-smartxdr-module/
+
+# Remove old IntelOwl module if exists (no longer needed)
+RUN /opt/venv/bin/pip uninstall -y iris-intelowl-module || true
 
 # Add execution right to binaries needed by evtx2splunk for iris_evtx module
 RUN chmod +x /iriswebapp/dependencies/evtxdump_binaries/linux/x64/fd
